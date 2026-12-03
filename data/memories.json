@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "title": "Nuestro Calendario Navideño",
+    "subtitle": "Una foto y una cartita cada día para ti, Dany",
+    "recipient": "Dany",
+    "year": 2026,
+    "signature": "Con todo mi amor ❤️",
+    "playlist": [
+      "assets/audio/cancion-1.mp3"
+    ]
+  },
+  "days": [
+    {
+      "day": 1,
+      "photo": "assets/photos/day-01.webp",
+      "title": "Recuerdo del día 1",
+      "dateLabel": "1 de diciembre · Recuerdo #1",
+      "letter": "Aquí va tu cartita del día 1 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 2,
+      "photo": "assets/photos/day-02.webp",
+      "title": "Recuerdo del día 2",
+      "dateLabel": "2 de diciembre · Recuerdo #2",
+      "letter": "Aquí va tu cartita del día 2 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 3,
+      "photo": "assets/photos/day-03.webp",
+      "title": "Recuerdo del día 3",
+      "dateLabel": "3 de diciembre · Recuerdo #3",
+      "letter": "Aquí va tu cartita del día 3 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 4,
+      "photo": "assets/photos/day-04.webp",
+      "title": "Recuerdo del día 4",
+      "dateLabel": "4 de diciembre · Recuerdo #4",
+      "letter": "Aquí va tu cartita del día 4 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 5,
+      "photo": "assets/photos/day-05.webp",
+      "title": "Recuerdo del día 5",
+      "dateLabel": "5 de diciembre · Recuerdo #5",
+      "letter": "Aquí va tu cartita del día 5 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 6,
+      "photo": "assets/photos/day-06.webp",
+      "title": "Recuerdo del día 6",
+      "dateLabel": "6 de diciembre · Recuerdo #6",
+      "letter": "Aquí va tu cartita del día 6 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 7,
+      "photo": "assets/photos/day-07.webp",
+      "title": "Recuerdo del día 7",
+      "dateLabel": "7 de diciembre · Recuerdo #7",
+      "letter": "Aquí va tu cartita del día 7 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 8,
+      "photo": "assets/photos/day-08.webp",
+      "title": "Recuerdo del día 8",
+      "dateLabel": "8 de diciembre · Recuerdo #8",
+      "letter": "Aquí va tu cartita del día 8 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 9,
+      "photo": "assets/photos/day-09.webp",
+      "title": "Recuerdo del día 9",
+      "dateLabel": "9 de diciembre · Recuerdo #9",
+      "letter": "Aquí va tu cartita del día 9 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 10,
+      "photo": "assets/photos/day-10.webp",
+      "title": "Recuerdo del día 10",
+      "dateLabel": "10 de diciembre · Recuerdo #10",
+      "letter": "Aquí va tu cartita del día 10 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 11,
+      "photo": "assets/photos/day-11.webp",
+      "title": "Recuerdo del día 11",
+      "dateLabel": "11 de diciembre · Recuerdo #11",
+      "letter": "Aquí va tu cartita del día 11 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 12,
+      "photo": "assets/photos/day-12.webp",
+      "title": "Recuerdo del día 12",
+      "dateLabel": "12 de diciembre · Recuerdo #12",
+      "letter": "Aquí va tu cartita del día 12 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 13,
+      "photo": "assets/photos/day-13.webp",
+      "title": "Recuerdo del día 13",
+      "dateLabel": "13 de diciembre · Recuerdo #13",
+      "letter": "Aquí va tu cartita del día 13 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 14,
+      "photo": "assets/photos/day-14.webp",
+      "title": "Recuerdo del día 14",
+      "dateLabel": "14 de diciembre · Recuerdo #14",
+      "letter": "Aquí va tu cartita del día 14 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 15,
+      "photo": "assets/photos/day-15.webp",
+      "title": "Recuerdo del día 15",
+      "dateLabel": "15 de diciembre · Recuerdo #15",
+      "letter": "Aquí va tu cartita del día 15 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 16,
+      "photo": "assets/photos/day-16.webp",
+      "title": "Recuerdo del día 16",
+      "dateLabel": "16 de diciembre · Recuerdo #16",
+      "letter": "Aquí va tu cartita del día 16 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 17,
+      "photo": "assets/photos/day-17.webp",
+      "title": "Recuerdo del día 17",
+      "dateLabel": "17 de diciembre · Recuerdo #17",
+      "letter": "Aquí va tu cartita del día 17 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 18,
+      "photo": "assets/photos/day-18.webp",
+      "title": "Recuerdo del día 18",
+      "dateLabel": "18 de diciembre · Recuerdo #18",
+      "letter": "Aquí va tu cartita del día 18 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 19,
+      "photo": "assets/photos/day-19.webp",
+      "title": "Recuerdo del día 19",
+      "dateLabel": "19 de diciembre · Recuerdo #19",
+      "letter": "Aquí va tu cartita del día 19 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 20,
+      "photo": "assets/photos/day-20.webp",
+      "title": "Recuerdo del día 20",
+      "dateLabel": "20 de diciembre · Recuerdo #20",
+      "letter": "Aquí va tu cartita del día 20 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 21,
+      "photo": "assets/photos/day-21.webp",
+      "title": "Recuerdo del día 21",
+      "dateLabel": "21 de diciembre · Recuerdo #21",
+      "letter": "Aquí va tu cartita del día 21 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 22,
+      "photo": "assets/photos/day-22.webp",
+      "title": "Recuerdo del día 22",
+      "dateLabel": "22 de diciembre · Recuerdo #22",
+      "letter": "Aquí va tu cartita del día 22 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 23,
+      "photo": "assets/photos/day-23.webp",
+      "title": "Recuerdo del día 23",
+      "dateLabel": "23 de diciembre · Recuerdo #23",
+      "letter": "Aquí va tu cartita del día 23 para Dany. Edita este texto con la historia detrás de la foto."
+    },
+    {
+      "day": 24,
+      "photo": "assets/photos/day-24.webp",
+      "title": "Recuerdo del día 24",
+      "dateLabel": "24 de diciembre · Recuerdo #24",
+      "letter": "Aquí va tu cartita del día 24 para Dany. Edita este texto con la historia detrás de la foto."
+    }
+  ]
+}
