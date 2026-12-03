@@ -1,0 +1,6 @@
+# Sistema operativo macOS
+.DS_Store
+**/.DS_Store
+
+# Respaldo de fotos originales sin comprimir (solo subimos las .webp a GitHub Pages)
+assets/Images/
