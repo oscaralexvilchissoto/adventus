@@ -1,0 +1,143 @@
+/*
+ * layout.css
+ * ----------
+ * Estilos de estructura general: fondo de rayas navideñas,
+ * pantalla previa de bienvenida, marco central y grid responsivo de 24 días.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  /* Fondo diagonal rojo y blanco estilo bastón de caramelo */
+  background: repeating-linear-gradient(
+    45deg,
+    var(--red-candy) 0px,
+    var(--red-candy) 46px,
+    #ffffff 46px,
+    #ffffff 92px
+  );
+  padding: 24px 16px 60px;
+  overflow-x: hidden;
+}
+
+/* Lienzo fijo para la nieve sobre el fondo */
+#snowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Utilidad general para ocultar elementos */
+.hidden {
+  display: none !important;
+}
+
+/* ---------------- PANTALLA PREVIA DE BIENVENIDA ---------------- */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--red-candy) 0px,
+    var(--red-candy) 46px,
+    #ffffff 46px,
+    #ffffff 92px
+  );
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.welcome-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-card {
+  max-width: 560px;
+  width: 100%;
+  background: rgba(255, 252, 246, 0.97);
+  border: 4px solid var(--gold);
+  box-shadow: 0 0 0 2px var(--red-deep) inset, var(--shadow-frame);
+  border-radius: 24px;
+  padding: 40px 32px;
+  text-align: center;
+  animation: popIn 0.5s ease;
+}
+
+.welcome-card h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 5vw, 42px);
+  color: var(--red-deep);
+  margin: 0 0 12px;
+  line-height: 1.15;
+}
+
+.welcome-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 26px;
+}
+
+/* ---------------- MARCO PRINCIPAL DEL CALENDARIO ---------------- */
+.frame {
+  max-width: 1040px;
+  margin: 0 auto;
+  background: rgba(255, 252, 246, 0.96);
+  border: 4px solid var(--gold);
+  box-shadow: 0 0 0 2px var(--red-deep) inset, var(--shadow-frame);
+  border-radius: var(--radius-frame);
+  padding: 26px 24px 36px;
+  position: relative;
+  z-index: 1;
+}
+
+.calendar-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.calendar-header h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 0 0 8px;
+  font-weight: 800;
+  color: var(--red-deep);
+}
+
+/* Grid responsivo: 4 columnas en escritorio, 3 en tablet, 2 en celular */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px 18px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 12px;
+  }
+  .frame {
+    padding: 20px 14px 28px;
+  }
+}
