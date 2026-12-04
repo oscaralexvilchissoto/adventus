@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Calendario Navideño · 24 Recuerdos</title>
+
+  <!-- Tipografías de Google Fonts: Playfair Display (títulos), Caveat (manuscrita) y Plus Jakarta Sans (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Hojas de estilo modulares (orden: tokens -> layout -> componentes) -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- Lienzo fijo para la animación suave de nieve -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Pantalla previa de bienvenida (permite iniciar el audio tras la interacción del usuario) -->
+  <section class="welcome-screen" id="welcomeScreen" aria-label="Bienvenida al calendario">
+    <div class="welcome-card">
+      <div class="welcome-tag">Para Dany · Diciembre 2026</div>
+      <h1>24 Días, 24 Recuerdos Nuestros</h1>
+      <p>
+        Hace dos años te hice un calendario con canciones; este año quise hacer algo diferente.
+        Cada día de diciembre hasta Navidad se desbloqueará una foto nuestra y una cartita hecha para ti.
+      </p>
+      <div class="welcome-note">Sube un poquito el volumen antes de entrar ✨</div>
+      <button class="btn-start" id="btnStart" type="button">Abrir mi calendario 🎄</button>
+    </div>
+  </section>
+
+  <!-- Marco principal del calendario -->
+  <div class="frame">
+    <!-- Aviso discreto visible solo cuando se entra con ?admin=true -->
+    <div class="admin-banner hidden" id="adminBanner">
+      <span>🔓 <strong>Modo Prueba (?admin=true):</strong> Todos los días están desbloqueados para revisión.</span>
+    </div>
+
+    <header class="calendar-header">
+      <div class="eyebrow">Diciembre · Álbum de Adviento</div>
+      <h1 id="calendarTitle">Nuestro Calendario Navideño</h1>
+      <p class="subtitle" id="calendarSubtitle">Una foto y una cartita cada día para ti, Dany</p>
+
+      <!-- Barra de progreso de recuerdos descubiertos -->
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Recuerdos descubiertos</span>
+          <span id="progressText">0 de 24</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenedor donde GridView renderiza las 24 tarjetas Polaroid -->
+    <main class="grid" id="grid" aria-live="polite"></main>
+  </div>
+
+  <!-- Reproductor de música de fondo y controles flotantes -->
+  <audio id="bgMusic" preload="auto"></audio>
+  <div class="audio-controls" id="audioControls">
+    <button class="audio-btn" id="audioToggleBtn" type="button" aria-label="Pausar o reproducir música">
+      🎵 Música: ON
+    </button>
+    <button class="audio-btn audio-btn-next hidden" id="audioNextBtn" type="button" aria-label="Siguiente canción" title="Siguiente canción">
+      ⏭️
+    </button>
+  </div>
+
+  <!-- Modal para leer la cartita junto a la foto Polaroid -->
+  <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-photo-side">
+        <div class="modal-polaroid">
+          <img id="modalImg" src="" alt="Recuerdo Polaroid" />
+          <div class="modal-polaroid-date" id="modalDate"></div>
+        </div>
+      </div>
+      <div class="modal-letter-side">
+        <div>
+          <div class="modal-day-tag" id="modalDayTag"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-text" id="modalText"></p>
+          <div class="modal-sign" id="modalSign">Con todo mi amor ❤️</div>
+        </div>
+        <button class="btn-close" id="btnClose" type="button">Cerrar recuerdo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante para días bloqueados o avisos -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Punto de entrada MVC (ES Modules) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
