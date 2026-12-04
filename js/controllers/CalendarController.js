@@ -141,7 +141,7 @@ export class CalendarController {
   #handleCardClick(item, slotEl) {
     if (!item.unlocked) {
       this.gridView.shakeCard(slotEl);
-      this.gridView.showToast(`🔒 Podrás abrir este recuerdo el ${item.day} de diciembre`);
+      this.gridView.showToast(`🔒 No sea impaciente mi amor, podrás abrir este recuerdo el ${item.day} de diciembre`);
       return;
     }
 
@@ -153,7 +153,7 @@ export class CalendarController {
       this.gridView.updateProgress(progress);
 
       if (progress.isComplete) {
-        this.gridView.showToast("🎄 ¡Descubriste los 24 recuerdos! Feliz Navidad, Dany ❤️");
+        this.gridView.showToast(" Mi amooooor hoy es navidad y ya has descubierto los 24 recuerdos! Te amoooo mi dany, Feliz Navidad ❤️");
       }
       return;
     }
