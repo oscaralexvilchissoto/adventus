@@ -6,7 +6,8 @@
     "year": 2026,
     "signature": "Te amo Dany ❤️",
     "playlist": [
-      "assets/audio/cancion-1.mp3"
+      "assets/audio/cancion-1.mp3",
+      "assets/audio/cancion-2.mp3"
     ]
   },
   "days": [
@@ -141,10 +142,10 @@
     {
       "day": 17,
       "photo": "assets/photos/day-17.webp",
-      "title": "Recuerdo del día 17",
+      "title": "El famoso TecFest",
       "dateLabel": "17 de diciembre · Recuerdo #17",
-      "letter": "Aquí va tu cartita del día 17 para Dany. Edita este texto con la historia detrás de la foto.",
-      "signature": "Te amo Dany ❤️"
+      "letter": "¿Recuerdas ese día tan lindo? yo algo que recuerdo mucho de ese fue tenerte conmigo tanto tiempo, estar en un evento así tan “mío” pero a la vez se sentía nuestro no sé si me explico o sea yo lo sentí cómo algo muy bonito porque sentí que estuvieramos en un lugar donde no debíamos estar, me encanta tenerte en el Tec conmigo, esa mini probadita d elo que hubiera sido estudiar en la misma Uni y además de eso son eventos donde también convives con mi familia y eso me gusta porque se siente correcto ¿sabes?\n\nQuiero que recuerdes todos esos eventos donde incluso teniendo mil personas alrededor y me llego a engentar ese día y muchos más podemos estar rodeados de muchísimas personas y yo siento que solo somos tú y yo, que todo lo que está pasando es solo para ti y para mi.",
+      "signature": "Te amo demasiado preciosa linda ❤️"
     },
     {
       "day": 18,
