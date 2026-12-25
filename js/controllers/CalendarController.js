@@ -5,6 +5,8 @@
  *  - Inicializa los datos, la nieve y el tablero de 24 días
  *  - Controla la pantalla previa de bienvenida y el reproductor MP3 (1 o más canciones)
  *  - Maneja los clics en cada tarjeta (bloqueo por fecha, flip 3D y apertura del modal)
+ *  - Controla la caja sorpresa del 24 (11:59 p.m. + carta del Día 24 leída),
+ *    el mensaje de Nochebuena, la transición al árbol y los 2 regalos del 31 de diciembre
  */
 export class CalendarController {
   /**
@@ -26,6 +28,10 @@ export class CalendarController {
     this.audioControlsEl = document.getElementById("audioControls");
     this.audioToggleBtnEl = document.getElementById("audioToggleBtn");
     this.audioNextBtnEl = document.getElementById("audioNextBtn");
+
+    // Botones de sorpresa y cambio de vista
+    this.surpriseBtnEl = document.getElementById("btnSurprise");
+    this.backToGridBtnEl = document.getElementById("btnBackToGrid");
 
     this.playlist = [];
     this.trackIndex = 0;
@@ -49,12 +55,43 @@ export class CalendarController {
     this.playlist = this.model.getPlaylist();
     this.#setupAudio();
     this.#setupWelcome();
+    this.#setupSurpriseEvents();
 
-    // Renderiza banner de prueba (?admin=true), progreso y las 24 tarjetas
+    // Renderiza banner de prueba (?admin=true), progreso, cuadrícula y estado de la caja sorpresa
     this.gridView.setAdminBanner(this.model.isAdminMode());
     this.gridView.updateProgress(this.model.getProgress());
     this.gridView.render(this.model.getDaysWithState(), (item, slotEl) => {
       this.#handleCardClick(item, slotEl);
+    });
+    this.#refreshSurpriseState();
+
+    // Si ya se había activado el árbol antes (ej. entrando del 25 al 31), muéstralo directo
+    if (this.model.isTreeUnlocked()) {
+      this.#renderAndShowTree(true);
+    }
+  }
+
+  /**
+   * Conecta los clics de la caja sorpresa y el botón para volver a la cuadrícula.
+   */
+  #setupSurpriseEvents() {
+    if (this.surpriseBtnEl) {
+      this.surpriseBtnEl.addEventListener("click", () => this.#handleSurpriseClick());
+    }
+    if (this.backToGridBtnEl) {
+      this.backToGridBtnEl.addEventListener("click", () => this.gridView.showGridView());
+    }
+  }
+
+  /**
+   * Refresca el estado visual de la caja sorpresa según la hora (11:59 p.m. del 24)
+   * y si ya se leyó la cartita del Día 24.
+   */
+  #refreshSurpriseState() {
+    this.gridView.updateSurpriseButton({
+      timeUnlocked: this.model.isSurpriseTimeUnlocked(),
+      day24Read: this.model.isDay24LetterRead(),
+      treeUnlocked: this.model.isTreeUnlocked()
     });
   }
 
@@ -80,16 +117,13 @@ export class CalendarController {
     this.audioEl.volume = 0.4;
     this.audioEl.src = this.playlist[0];
 
-    // Si hay más de 1 canción, muestra el botón "⏭️" para cambiar de pista
     if (this.playlist.length > 1 && this.audioNextBtnEl) {
       this.audioNextBtnEl.classList.remove("hidden");
       this.audioNextBtnEl.addEventListener("click", () => this.#playNextTrack());
     }
 
-    // Al terminar una canción, pasa a la siguiente (o repite la primera si solo hay 1)
     this.audioEl.addEventListener("ended", () => this.#playNextTrack());
 
-    // Botón flotante para pausar o reanudar la música
     if (this.audioToggleBtnEl) {
       this.audioToggleBtnEl.addEventListener("click", () => {
         if (this.audioEl.paused) {
@@ -131,10 +165,7 @@ export class CalendarController {
   }
 
   /**
-   * Gestiona la interacción al tocar una tarjeta del calendario:
-   *  1. Si está bloqueada por fecha -> sacude la tarjeta y avisa cuándo se abre
-   *  2. Si es la primera vez que se abre -> hace flip 3D a Polaroid y guarda en localStorage
-   *  3. Si ya estaba abierta -> abre el modal con la foto y la cartita
+   * Gestiona la interacción al tocar una tarjeta del calendario.
    * @param {object} item
    * @param {HTMLElement} slotEl
    */
@@ -158,7 +189,86 @@ export class CalendarController {
       return;
     }
 
+    // Si abre la cartita del Día 24, habilita la caja sorpresa (si ya es la hora)
+    if (item.day === 24 && !this.model.isDay24LetterRead()) {
+      this.model.markDay24LetterRead();
+      this.#refreshSurpriseState();
+      if (this.model.isSurpriseTimeUnlocked()) {
+        this.gridView.showToast("✨ ¡Caja sorpresa desbloqueada abajo de la cuadrícula!");
+      }
+    }
+
     const defaultSignature = this.model.getMeta().signature || "Te amo Dany ❤️";
     this.modalView.open(item, defaultSignature);
+  }
+
+  /**
+   * Gestiona el clic en la caja sorpresa debajo de la cuadrícula:
+   *  - Si ya se activó el árbol antes, pasa directo al árbol
+   *  - Si aún no son las 11:59 p.m. del 24 de diciembre -> sacude y avisa
+   *  - Si aún no ha leído la cartita del Día 24 -> sacude y avisa
+   *  - Si ya cumple ambas -> muestra el mensaje de Nochebuena y al pulsar el botón arma el árbol
+   */
+  #handleSurpriseClick() {
+    if (this.model.isTreeUnlocked()) {
+      this.#renderAndShowTree(false);
+      return;
+    }
+
+    if (!this.model.isSurpriseTimeUnlocked()) {
+      this.gridView.shakeElement(this.surpriseBtnEl);
+      this.gridView.showToast("🔒 Esta sorpresa se desbloquea el 24 de diciembre a las 11:59 p.m.");
+      return;
+    }
+
+    if (!this.model.isDay24LetterRead()) {
+      this.gridView.shakeElement(this.surpriseBtnEl);
+      this.gridView.showToast("💌 Primero abre y lee tu cartita del día 24, mi amor");
+      return;
+    }
+
+    const eve = this.model.getChristmasEveMessage();
+    this.modalView.openMessage({
+      tag: eve.tag || "NOCHEBUENA · 24 DE DICIEMBRE",
+      title: eve.title || "Navidad / noche buena",
+      letter: eve.letter || "",
+      signature: eve.signature || "Te amo Dany ❤️",
+      buttonText: eve.buttonText || "Ver nuestro árbol 🎄",
+      onAction: () => {
+        this.model.markTreeUnlocked();
+        this.#refreshSurpriseState();
+        this.#renderAndShowTree(false);
+      }
+    });
+  }
+
+  /**
+   * Renderiza el árbol con las 24 fotos y los 2 regalos del 31 de diciembre y cambia la vista.
+   * @param {boolean} instant
+   */
+  #renderAndShowTree(instant) {
+    const defaultSignature = this.model.getMeta().signature || "Te amo Dany ❤️";
+
+    this.gridView.renderTree(this.model.getDays(), (dayItem) => {
+      this.modalView.open(dayItem, defaultSignature);
+    });
+
+    this.gridView.renderGifts(this.model.getBonusGiftsWithState(), (gift, cardEl) => {
+      if (!gift.unlocked) {
+        this.gridView.shakeElement(cardEl);
+        this.gridView.showToast(`🔒 Este regalo se abrirá el ${gift.unlockDay || 31} de diciembre, mi amor`);
+        return;
+      }
+
+      this.modalView.openMessage({
+        tag: gift.tag || "REGALO · 31 DE DICIEMBRE",
+        title: gift.title || gift.label,
+        letter: gift.letter || "",
+        signature: gift.signature || defaultSignature,
+        buttonText: "Cerrar regalo"
+      });
+    });
+
+    this.gridView.showTreeView(instant);
   }
 }

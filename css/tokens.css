@@ -13,6 +13,14 @@
   --cream: #fffcf6;
   --card-paper: #fdfaf3;
 
+  /* Colores del árbol de Navidad (hojas verdes y tronco café) */
+  --green-pine: #1e5631;
+  --green-pine-deep: #153e23;
+  --green-pine-light: #2f7d4a;
+  --wood: #6b4226;
+  --wood-deep: #4e2f19;
+  --wood-light: #8d5c38;
+
   /* Colores de texto */
   --text-main: #2b1d14;
   --text-muted: #6e5b4e;

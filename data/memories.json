@@ -8,7 +8,14 @@
     "playlist": [
       "assets/audio/cancion-1.mp3",
       "assets/audio/cancion-2.mp3"
-    ]
+    ],
+    "christmasEveMessage": {
+      "tag": "NOCHEBUENA · 24 DE DICIEMBRE",
+      "title": "Navidad / noche buena",
+      "letter": "Mi amor hoy es nochebuena, no sé a qué hora leas esto, pero espero sea pegado a media noche para que después puedas abrir tu sorpresita, espero que este calendario haya sido de tu agrado, te haya dado mucha alegría ver esas fotitos nuestras a lo largo de estos añitos juntos. Hoy agradezco a Dios que te puso en mi camino, gracias por tantos momentos tan hermosos princesita, te amo con todo mi ser.",
+      "signature": "Te amo Dany ❤️",
+      "buttonText": "Ver nuestro árbol 🎄"
+    }
   },
   "days": [
     {
@@ -202,6 +209,30 @@
       "dateLabel": "24 de diciembre · Recuerdo #24",
       "letter": "Mi amor hoy es noche buena jiji, pero no dejo de pensar en el 2022 en prepa cuando me dijiste un secreto que cambió todo. Esta fotito la verdad es que me recuerda demasiado demasiado a prepa, la manera en la que te abrazo, te doy un besito en tu cachete me acuerdo de las primeras veces que hacía eso, cómo cerrabas tus ojitos y sonreías apenada.\n\nEsta fotito me trae recuerdos muy lindos también de esta nueva época, la primera vez que fuimos al gym juntos y además dibujamos un ratito eso me encantó, me encanta tenerte en el tec y no quiero que esos momentos acaben.\n\nGracias por todo lo vívido en este año preciosa.",
       "signature": "Te amo mi niña hermosa, dany mi noviecita preciosa guapa ❤️"
+    }
+  ],
+  "bonusGifts": [
+    {
+      "id": 1,
+      "label": "Regalo #1",
+      "unlockMonth": 12,
+      "unlockDay": 31,
+      "style": "red",
+      "tag": "REGALO #1 · 31 DE DICIEMBRE",
+      "title": "Cierre de nuestro año",
+      "letter": "Aquí va tu primera cartita sorpresa de Fin de Año para Dany. Edita este texto cuando quieras.",
+      "signature": "Te amo hoy y siempre ❤️"
+    },
+    {
+      "id": 2,
+      "label": "Regalo #2",
+      "unlockMonth": 12,
+      "unlockDay": 31,
+      "style": "gold",
+      "tag": "REGALO #2 · 31 DE DICIEMBRE",
+      "title": "Para nuestro próximo año juntos",
+      "letter": "Aquí va tu segunda cartita (o un vale especial para una date de Año Nuevo) para abrir el 31 de diciembre.",
+      "signature": "Por mil años más contigo ❤️"
     }
   ]
 }

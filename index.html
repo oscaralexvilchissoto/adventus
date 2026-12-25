@@ -59,8 +59,44 @@
       </div>
     </header>
 
-    <!-- Contenedor donde GridView renderiza las 24 tarjetas Polaroid -->
-    <main class="grid" id="grid" aria-live="polite"></main>
+    <!-- Contenedor principal: cuadrícula de 24 Polaroids + caja sorpresa -->
+    <section class="grid-section" id="gridSection">
+      <main class="grid" id="grid" aria-live="polite"></main>
+
+      <!-- Caja sorpresa debajo de la cuadrícula (se desbloquea el 24 a las 11:59 p.m. tras leer el Día 24) -->
+      <div class="surprise-wrap" id="surpriseWrap">
+        <p class="surprise-note" id="surpriseNote">
+          Esta caja sorpresa se desbloquea el 24 de diciembre a las 11:59 p.m. 👇
+        </p>
+        <button class="btn-surprise" id="btnSurprise" type="button">
+          <div class="mini-box" aria-hidden="true">
+            <div class="mini-box-bow">🎀</div>
+            <div class="mini-box-lid"></div>
+          </div>
+          <span id="surpriseTitle">🔒 Caja sorpresa de Nochebuena</span>
+          <span class="surprise-sub" id="surpriseSub">Disponible el 24 dic · 11:59 p.m.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Vista en árbol de Navidad con las 24 fotos y los 2 regalos del 31 de diciembre -->
+    <section class="tree-view hidden" id="treeView" aria-label="Árbol de Navidad con los 24 recuerdos">
+      <div class="tree-banner">
+        <div class="tree-banner-badge">🎄 ¡Feliz Navidad, mi Dany!</div>
+        <p>Toca cualquier fotito del árbol para volver a leer su cartita</p>
+        <button class="btn-view-toggle" id="btnBackToGrid" type="button">⊞ Volver a cuadrícula</button>
+      </div>
+
+      <div class="tree-star" aria-hidden="true">⭐</div>
+      <div class="tree-rows" id="treeRows"></div>
+
+      <!-- Dos cajas de regalo guardadas debajo del árbol para el 31 de diciembre -->
+      <div class="gifts-section" id="giftsSection">
+        <h2 class="gifts-title">Dos sorpresas más para cerrar el año</h2>
+        <p class="gifts-subtitle">Están guardadas bajo nuestro árbol para el 31 de diciembre</p>
+        <div class="gifts-row" id="giftsRow"></div>
+      </div>
+    </section>
   </div>
 
   <!-- Reproductor de música de fondo y controles flotantes -->
@@ -74,10 +110,10 @@
     </button>
   </div>
 
-  <!-- Modal para leer la cartita junto a la foto Polaroid -->
+  <!-- Modal para leer la cartita junto a la foto Polaroid (o mensajes especiales sin foto) -->
   <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-photo-side">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-photo-side" id="modalPhotoSide">
         <div class="modal-polaroid">
           <img id="modalImg" src="" alt="Recuerdo Polaroid" />
           <div class="modal-polaroid-date" id="modalDate"></div>
